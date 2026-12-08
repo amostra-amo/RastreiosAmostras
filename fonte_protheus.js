@@ -14,6 +14,8 @@
 
     const BACKEND = "https://rastreio-amostras-backend-production.up.railway.app";
     const ENDPOINT = BACKEND + "/rastreios/protheus.csv";
+    // Análises de custo: só objetos postados, incluindo os sem NF de amostra no Protheus.
+    const MODO = /analytics\.html$/i.test(location.pathname) ? "?modo=analises&" : "?";
     const PLANILHA = "docs.google.com/spreadsheets";
 
     function tokenSessao() {
@@ -36,7 +38,7 @@
 
         // Planilha -> endpoint do Protheus
         if (url.includes(PLANILHA)) {
-            return fetchAnterior(ENDPOINT + "?t=" + Date.now(), {
+            return fetchAnterior(ENDPOINT + MODO + "t=" + Date.now(), {
                 cache: "no-store",
                 headers: { Authorization: "Bearer " + tokenSessao() }
             });

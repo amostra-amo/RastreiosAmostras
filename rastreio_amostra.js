@@ -2210,9 +2210,11 @@ function atualizarNotificacoes() {
     }
 
 
+    // Notificações: somente objetos aguardando retirada na agência.
     const pendentes =
         dadosVendedora.filter(
-            l => obterSituacaoLinha(l) === "PENDENTE"
+            l => obterSituacaoLinha(l) === "PENDENTE" &&
+                linhaAguardandoRetirada(l)
         );
 
 
@@ -2247,7 +2249,7 @@ function atualizarNotificacoes() {
     if (!grupos.length) {
 
         listaNotificacoes.innerHTML =
-            "<p style='text-align:center'>Nenhuma notificação no momento.</p>";
+            "<p style='text-align:center'>Nenhum objeto aguardando retirada na agência.</p>";
 
         return;
 
